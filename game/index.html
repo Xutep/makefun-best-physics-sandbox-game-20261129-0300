@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravitas Sandbox — build, break, launch</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23ffb703'/%3E%3C/svg%3E">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #142030; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #app { width: 1280px; margin: 0 auto; background: #142030; color: #eef4fa; }
+  header { display: flex; align-items: center; gap: 10px; padding: 8px 12px; flex-wrap: wrap; }
+  h1 { font-size: 20px; margin: 0 6px 0 0; letter-spacing: 0.5px; white-space: nowrap; }
+  h1 span { color: #ffb703; }
+  #toolbar { display: flex; gap: 5px; flex-wrap: wrap; }
+  button { background: #24344a; color: #eef4fa; border: 1px solid #3b4f68; border-radius: 6px; padding: 6px 9px; font-size: 13px; cursor: pointer; }
+  button:hover { background: #31465f; }
+  button.active { background: #ffb703; color: #142030; border-color: #ffb703; font-weight: 700; }
+  .sliders { display: flex; gap: 12px; align-items: center; font-size: 12px; margin-left: auto; }
+  .sliders label { display: flex; gap: 6px; align-items: center; white-space: nowrap; }
+  .sliders input[type="range"] { width: 90px; }
+  .actions { display: flex; gap: 5px; }
+  #challenges { display: flex; gap: 5px; padding: 0 12px 8px; }
+  #challenges .challenge.active { background: #37c978; border-color: #37c978; color: #10231a; font-weight: 700; }
+  #game { display: block; width: 1280px; height: 600px; background: #7ec8f7; cursor: crosshair; touch-action: none; }
+  footer { padding: 6px 12px 10px; font-size: 13px; line-height: 1.5; }
+  #goal { color: #ffd94d; font-weight: 600; }
+  #stats { color: #9fd8e8; }
+  #status { color: #c8d6e2; }
+  #help { display: none; position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 520px; background: #1c2c42; border: 1px solid #3b4f68; border-radius: 10px; padding: 18px 22px; z-index: 10; box-shadow: 0 12px 40px rgba(0,0,0,0.5); }
+  #help.open { display: block; }
+  #help h2 { margin: 0 0 8px; font-size: 18px; }
+  #help p, #help li { font-size: 14px; line-height: 1.55; color: #d6e2ee; }
+  #help kbd { background: #31465f; border-radius: 4px; padding: 1px 6px; font-family: inherit; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>GRAVITAS <span>SANDBOX</span></h1>
+    <div id="toolbar"></div>
+    <div class="sliders">
+      <label>Gravity <input id="gravity" type="range" min="0" max="2000" step="50" value="900"> <span id="gravityVal">900</span></label>
+      <label>Wind <input id="wind" type="range" min="-300" max="300" step="10" value="0"> <span id="windVal">0</span></label>
+    </div>
+    <div class="actions">
+      <button id="pauseBtn">Pause</button>
+      <button id="resetBtn">Reset</button>
+      <button id="clearBtn">Clear</button>
+      <button id="demoBtn">Demo</button>
+      <button id="vehicleBtn">Car</button>
+      <button id="soundBtn">Sound: on</button>
+      <button id="helpBtn">?</button>
+    </div>
+  </header>
+  <div id="challenges"></div>
+  <canvas id="game" width="1280" height="600"></canvas>
+  <footer>
+    <div id="goal"></div>
+    <div id="stats"></div>
+    <div id="status"></div>
+  </footer>
+</div>
+<div id="help">
+  <h2>How to play Gravitas Sandbox</h2>
+  <p>Build with parts, then watch physics do its thing. Drag bodies to fling them, stack crates, span gaps with planks, hang ropes, link springs, pin things down — or blow it all up and start again.</p>
+  <ul>
+    <li><kbd>1</kbd>–<kbd>0</kbd> switch tools, <kbd>Space</kbd> pause, <kbd>R</kbd> reset, <kbd>C</kbd> clear</li>
+    <li><kbd>V</kbd> spawn a car, <kbd>G</kbd> flip gravity, <kbd>H</kbd> this help</li>
+    <li>Challenges: reach the star, bridge the gap, or build the tallest standing tower.</li>
+    <li>Everything runs offline in your browser — no accounts, no downloads.</li>
+  </ul>
+  <button id="helpClose">Close</button>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
